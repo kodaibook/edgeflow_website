@@ -1,0 +1,74 @@
+
+:root {
+  --bg: #000000;
+  --gold: #FFD700;
+  --gold-dim: #BDA335;
+  --text: #e9e9e9;
+  --muted: #a5a5a5;
+  --blue: #00E5FF;
+  --green: #18d696;
+  --red: #ff725e;
+  --gray: #7b7f87;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Poppins', system-ui, sans-serif; }
+
+.container { width: min(1120px, 92%); margin: 0 auto; }
+.section { padding: 72px 0; }
+h1, h2, h3 { margin: 0 0 12px 0; line-height: 1.15; }
+h1 { font-size: 64px; font-weight: 800; color: var(--gold); text-shadow: 0 0 24px rgba(255,215,0,0.35); }
+h2 { font-size: 40px; font-weight: 800; color: var(--gold); }
+h3 { font-size: 22px; font-weight: 600; }
+
+.nav { position: sticky; top:0; backdrop-filter: blur(6px); background: rgba(0,0,0,0.6); border-bottom: 1px solid rgba(255,215,0,0.12); z-index: 10; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--gold); }
+.logo { width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, var(--gold), #6a5400); }
+.nav a { color: var(--text); text-decoration: none; margin-left: 16px; }
+.nav a:hover { color: var(--gold); }
+
+.hero { position: relative; height: 72vh; display: grid; place-items: center; background: radial-gradient(900px 600px at 50% 80%, rgba(255,215,0,0.12), transparent 60%), #000; overflow: hidden; }
+.overlay { position: absolute; inset: 0; background-image: url('assets/bg_pattern.png'); opacity: 0.2; background-size: cover; filter: contrast(120%); }
+.hero-inner { position: relative; text-align: center; padding-top: 48px; }
+.subtitle { font-size: 20px; color: var(--muted); margin-top: 8px; }
+
+.btn { display: inline-block; padding: 12px 18px; border-radius: 14px; border: 1px solid rgba(255,215,0,0.25); color: var(--text); text-decoration: none; margin-right: 10px; transition:.2s all; }
+.btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+.btn.primary { background: linear-gradient(135deg, #7a5f00, var(--gold)); color: #000; font-weight: 700; }
+.btn.ghost { background: transparent; }
+.btn.small { padding: 8px 12px; font-size: 14px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
+.card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,215,0,0.1); border-radius: 16px; padding: 18px; }
+
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 20px; }
+.feature { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,215,0,0.1); border-radius: 16px; padding: 16px; text-align: center; }
+.icon { font-size: 28px; }
+
+.tokenomics { display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: center; margin-top: 16px; }
+.tokenimg { width: 100%; border-radius: 16px; border: 1px solid rgba(255,215,0,0.12); }
+.legend { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.legend .dot { width: 14px; height: 14px; display: inline-block; border-radius: 50%; margin-right: 10px; vertical-align: middle; }
+.legend .gold { background: var(--gold); }
+.legend .green { background: var(--green); }
+.legend .gray { background: var(--gray); }
+.legend .red { background: var(--red); }
+.legend .blue { background: var(--blue); }
+
+.timeline { display: grid; grid-template-columns: repeat(5,1fr); gap: 12px; margin-top: 12px; }
+.milestone { padding: 14px; border-radius: 14px; border: 1px solid rgba(255,215,0,0.1); background: radial-gradient(300px 160px at 50% -40%, rgba(255,215,0,0.12), transparent), rgba(255,255,255,0.02); text-align: center; }
+
+.footer { padding: 28px 0; border-top: 1px solid rgba(255,215,0,0.12); margin-top: 32px; }
+.foot-inner { display: flex; align-items: center; justify-content: space-between; }
+.links a { color: var(--muted); margin-left: 14px; text-decoration: none; }
+.links a:hover { color: var(--gold); }
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(2,1fr); }
+  .cards { grid-template-columns: 1fr; }
+  .tokenomics { grid-template-columns: 1fr; }
+  .timeline { grid-template-columns: 1fr 1fr; }
+  .hero { height: 56vh; }
+  h1 { font-size: 44px; }
+}
